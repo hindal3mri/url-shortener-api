@@ -56,7 +56,15 @@ Open the local URL printed by Vite (typically `http://localhost:5173`). To creat
 
 ## Environment configuration
 
-The frontend does not define or require its own environment variables. In development, [`vite.config.js`](vite.config.js) proxies requests under `/api` to `http://localhost:3000`. Keep the backend on that port unless you also update the Vite proxy configuration.
+The frontend reads `VITE_API_URL` as its API base URL. If it is unset, the frontend uses `/api`; in development, [`vite.config.js`](vite.config.js) proxies that path to `http://localhost:3000`. Keep the backend on that port unless you also update the Vite proxy configuration.
+
+For Cloudflare Pages, set the build environment variable `VITE_API_URL` to the Railway backend's public origin (without a trailing slash or `/api`):
+
+```env
+VITE_API_URL=https://url-shortener-api-production-18900921.up.railway.app
+```
+
+Vite embeds this value at build time, so rebuild and redeploy after changing it. The backend currently uses Express CORS middleware with its default permissive origin handling, which allows cross-origin requests from the deployed Pages site.
 
 The backend has its own Supabase and URL configuration; see the project-level and backend documentation for those settings.
 
