@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Dashboard from './components/Dashboard'
+import { API_BASE_URL } from './services/api'
 import translations from './translations'
 
 function App() {
@@ -46,7 +47,7 @@ function App() {
     setLoading(true)
 
     try {
-      const response = await fetch('https://url-shortener-api-production-18900921.up.railway.app/api/urls', {
+      const response = await fetch(`${API_BASE_URL}/urls`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
